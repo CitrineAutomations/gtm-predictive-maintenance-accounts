@@ -14,6 +14,7 @@ Each step reads from the step before it and writes to `data/`. Run steps in orde
 | 02 signals | `parents.csv` | `data/processed/signals.csv` | `prebuilt/company-to-job-postings-batch` |
 | 03 segments | `echo_parents.csv`, `osha_parents.csv` | `data/processed/segments.csv`, `segments_summary.json` | none |
 | 03b select 250 | `tri_shortlist_facilities.csv`, `osha_plants.csv`, `echo_plants.csv`, `pipeline/owner_splits.json`, OSHA mirror | `data/processed/accounts_250.csv`, `accounts_250_summary.json`, `accounts_unassigned_plants.csv` | none |
+| 03c score | `accounts_250.csv`, `tri_shortlist_facilities.csv`, `osha_plants.csv`, `epa_equipment_plants.csv`, the OSHA machine cache from 03b | `data/processed/accounts_scored.csv` | none |
 | 04 titles | top parents | `data/contacts/titles.csv` | `company_titles` |
 | 05 load | `scored.csv`, `signals.csv` | Supabase `parents` and `signals` tables | none (Supabase service_role key) |
 

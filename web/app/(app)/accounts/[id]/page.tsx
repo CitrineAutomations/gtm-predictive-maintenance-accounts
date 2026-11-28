@@ -12,6 +12,7 @@ import { firstEmail, inCity } from "@/lib/email";
 import { CALL_ROLES, GROUP_LABEL, RESULT_LABEL } from "@/lib/labels";
 import { prisma } from "@/lib/prisma";
 import { titleCase } from "@/lib/rules";
+import { accountScore } from "@/lib/score";
 import { logResult } from "./actions";
 
 const TABS = [
@@ -32,13 +33,15 @@ export default async function AccountPage({ params, searchParams }: {
   if (!account || account.rank === null) notFound();
   const group = account.emailGroup ?? "OSHA";
 
-  const [contacts, startPlant, near] = await Promise.all([
+  const [contacts, startPlant, near, plants] = await Promise.all([
     prisma.contact.findMany({ where: { rootId: id }, include: { company: true } }),
     account.startPlantId
       ? prisma.company.findUnique({ where: { id: account.startPlantId }, include: { inspections: { orderBy: { openDate: "desc" } } } })
       : null,
     prisma.company.findMany({ where: { rank: { in: [account.rank - 1, account.rank + 1] } }, select: { id: true, rank: true } }),
+    prisma.company.findMany({ where: { rootId: id, level: "PLANT" }, select: { machine: true, epaFindings: true } }),
   ]);
+  const score = accountScore(account, plants);
   const prev = near.find((n) => n.rank === account.rank! - 1);
   const next = near.find((n) => n.rank === account.rank! + 1);
   const href = (companyId: string, key: string) => `/accounts/${companyId}${key === "card" ? "" : `?tab=${key}`}`;
@@ -51,6 +54,7 @@ export default async function AccountPage({ params, searchParams }: {
           <h1 className="text-2xl font-semibold">{account.name}</h1>
           <div className="mt-1 flex flex-wrap gap-2">
             <Badge>Rank {account.rank}</Badge>
+            <Badge>Tier {score.tier}: {score.points} of 100</Badge>
             <Badge variant="outline">{account.industry}</Badge>
             <Badge variant="outline">{account.plantCount} plants in {account.stateCount} states</Badge>
             <Badge variant="outline">Email group: {GROUP_LABEL[group]}</Badge>
@@ -142,6 +146,13 @@ export default async function AccountPage({ params, searchParams }: {
 
       {tab === "why" ? (
         <>
+          <Card><CardContent className="flex flex-col gap-2 pt-4">
+            <b>Score: {score.points} of 100, tier {score.tier}</b>
+            <ul className="flex flex-col gap-1">
+              {score.parts.map((part) => <li key={part.label}><span className="inline-block w-10 tabular-nums">{part.points}</span>{part.label}</li>)}
+            </ul>
+            <p className="text-muted-foreground">Tier A is 60 or more. Tier B is 35 to 55. Tier C is under 35. The weights are judgment. No sales result has tested them.</p>
+          </CardContent></Card>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               [account.machinePlants, "Plants with a machine-related citation"],
