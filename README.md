@@ -137,7 +137,7 @@ These steps run after step 03b. Run each from the repo root. `PIPELINE_DIR` poin
 | `04c` to `04e` | Check each candidate start plant for a closure, sale or serious incident | Keenable free allowance |
 | `05_contact_list.mjs` | Apply the drop, hold and replace decisions to the account list | None |
 | `04f_contact_search.mjs` | Pick one plant and one maintenance person per company | Deepline free search allowance |
-| `06_demo_accounts.mjs` | Build the files the CRM loads | None |
+| `06_demo_accounts.mjs` | Build the files the CRM loads for the 250 accounts | None |
 | `progress_contacts.mjs` | Progress view for contact enrichment | None |
 
 Email lookup is a paid Deepline play (`prebuilt/person-to-email-batch`). Run it with a dry run and `--max-credits`, and log it in the ledger.
