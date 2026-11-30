@@ -99,11 +99,6 @@ export function BattleCard({ group, plant, inspections, contacts, profile, epaPl
           <CopyButton text={mail} />
         </CardContent>
       </Card>
-
-      <div className="rounded-lg border border-destructive p-4 text-destructive">
-        <b>Do not</b>
-        <p>Do not open with a citation or a penalty. Do not claim the product fixes safety or compliance. Do not promise savings without customer proof.</p>
-      </div>
     </div>
   );
 }
