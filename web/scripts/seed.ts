@@ -1,8 +1,8 @@
 // Loads the accounts (accounts_250.csv, or the file in ACCOUNTS_CSV), their businesses and plants, OSHA inspection records and the local contacts.
-// Usage: pnpm seed    (needs DATABASE_URL, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD in web/.env)
+// Usage: pnpm seed    (needs DATABASE_URL, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD in .env.local at the repository root)
 // The seed replaces companies and contacts. It keeps logged results when the account still exists.
 // Inspection records come from the labordata.bunkum.us mirror (third party, free). They are cached in web/.cache.
-import "dotenv/config";
+import "../load-env.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -96,7 +96,7 @@ function closeness(location: string, plants: Prisma.CompanyCreateManyInput[]) {
 async function main() {
   const email = process.env.SEED_ADMIN_EMAIL;
   const password = process.env.SEED_ADMIN_PASSWORD;
-  if (!email || !password) throw new Error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD in web/.env");
+  if (!email || !password) throw new Error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD in .env.local");
 
   // ACCOUNTS_CSV can add start_city, start_state and closed_json (pipeline step 06).
   const accounts = readCsv(process.env.ACCOUNTS_CSV || processed("accounts_250.csv"));
@@ -325,7 +325,7 @@ async function main() {
     });
   }
 
-  // One admin user. The password stays in web/.env.
+  // One admin user. The password stays in .env.local.
   if (!(await prisma.user.findUnique({ where: { email } }))) {
     const userId = randomUUID();
     await prisma.user.create({

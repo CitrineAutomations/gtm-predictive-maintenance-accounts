@@ -22,7 +22,7 @@ It is built on parts of [NextCRM](https://github.com/pdovhomilja/nextcrm-app) (M
 
 1. `pnpm install`
 2. `npx prisma dev --detach --name gtm-mini-crm`, then copy the TCP `postgres://` address it prints.
-3. Copy `.env.example` to `.env` and fill it in. Use a long random `BETTER_AUTH_SECRET` and password.
+3. Add the names in `web/.env.example` to `.env.local` at the repository root and fill them in. Use a long random `BETTER_AUTH_SECRET` and password. A `web/.env` file, if present, wins over `.env.local`.
 4. `pnpm db:push`
 5. `pnpm seed`
 6. `pnpm build` and `pnpm start`, then sign in at http://localhost:3000.
@@ -31,7 +31,7 @@ The seed needs the output of the pipeline steps, including files that Git ignore
 
 ## Contacts
 
-Contacts are personal data. The seed reads them from a CSV outside Git (`CONTACTS_CSV`). Do not commit that file, screenshots with names, or a database dump. The contact file needs a `legal_parent_name` column. For the demo set, run pipeline step 06, then set `ACCOUNTS_CSV` to `data/processed/accounts_demo.csv` and `CONTACTS_CSV` to `data/contacts/enrichment/crm_contacts.csv`.
+Contacts are personal data. The seed reads them from a CSV outside Git (`CONTACTS_CSV`). Do not commit that file, screenshots with names, or a database dump. The contact file needs a `legal_parent_name` column. For the full list, run pipeline step 06, then set `ACCOUNTS_CSV` to `data/processed/accounts_crm.csv` and `CONTACTS_CSV` to `data/contacts/enrichment/crm_contacts.csv`.
 
 A contact is marked as a likely bad record when the last name or mailbox is the company's own name.
 
