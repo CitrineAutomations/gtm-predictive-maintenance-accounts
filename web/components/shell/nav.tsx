@@ -10,10 +10,6 @@ const WORK: Item[] = [
   { href: "/contacts", label: "Contacts" },
   { href: "/activity", label: "Activity" },
 ];
-const LEARN: Item[] = [
-  { href: "/test", label: "60-day test" },
-  { href: "/playbook", label: "Playbook" },
-];
 
 const isCurrent = (path: string, href: string) =>
   href === "/" ? path === "/" || path.startsWith("/accounts") : path.startsWith(href);
@@ -60,7 +56,6 @@ export function Nav({ companies }: { companies: { id: string; name: string }[] }
       </datalist>
       <nav className="flex flex-wrap gap-1 md:flex-col">
         {group("Work", WORK)}
-        {group("Learn", LEARN)}
       </nav>
     </aside>
   );
