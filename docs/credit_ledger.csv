@@ -39,3 +39,7 @@ date_utc,step,provider,tool,calls,units,deepline_credits,direct_usd,balance_afte
 "2026-11-27T04:25Z","05 email lookup batch 2","deepline","prebuilt/person-to-email-batch","1","152 of 156 people","45.017","0","236.563","Balance difference 281.58 to 236.563","Stopped at the approved 45 credit cap. 4 people not processed."
 "2026-11-27T04:40Z","04f contact search gaps","deepline","search_contact","123","123 calls","0","","","free_only input","Free allowance."
 "2026-11-27T04:51Z","05 email lookup batch 3","deepline","prebuilt/person-to-email-batch","1","44 people","9.634","0","226.929","Balance difference 236.563 to 226.929","Approved. Cap 18 credits."
+"2026-11-29T02:27Z","clay domain checks","keenable","v1/search","282","282 searches","0","","","API response usage fields (paid=false)","Free allowance. Domain search and checks for the Clay upload files. Count includes retried batches once."
+"2026-11-29T02:27Z","clay contact test","deepline","search_contact","14","10 companies, 275 results","0","","226.929","free_only input; balance before and after","Free allowance. 962 results remained."
+"2026-11-29T02:27Z","clay contact test","deepline","icypeas_find_people","1","1 company, 9 people","0.03","","226.899","Receipt cost 0.03; call bce644ba-a7eb-48c8-a226-9bd69b247c1a","Owner allowed credit use. One company test."
+"2026-11-29T02:27Z","clay contacts 86","deepline","icypeas_find_people","99","86 companies, 318 results","1.14","","225.759","Balance difference 226.899 to 225.759; matches receipts","Owner allowed credit use. Cap 10 credits."
