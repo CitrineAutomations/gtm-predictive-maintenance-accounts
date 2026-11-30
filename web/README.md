@@ -2,6 +2,7 @@
 
 A small CRM for the target accounts.
 
+- Each account has a score out of 100 and a tier (`lib/score.ts`). The app computes the score from the loaded records.
 - A sidebar with Accounts, Contacts, Activity, 60-day test and Playbook, plus a "Go to company" box.
 - Each account page has tabs: battle card, contacts, email, company tree, why now and activity.
 - The battle card shows the start plant, who to contact first, the OSHA inspection record with a link, the EPA report link, the email and what not to say.

@@ -9,12 +9,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export type AccountRow = {
   id: string; rank: number; name: string; industry: string; startWith: string | null;
   contacts: number; plants: number; machine: number; integrity: number; states: string[];
-  group: string; lastResult: string | null;
+  group: string; lastResult: string | null; score: number; tier: string;
 };
 
-type Filters = Record<"q" | "state" | "citation" | "rank" | "industry" | "contacts" | "plants" | "machine" | "group" | "result", string>;
-const EMPTY: Filters = { q: "", state: "", citation: "", rank: "", industry: "", contacts: "", plants: "", machine: "", group: "", result: "" };
-type SortKey = "rank" | "name" | "industry" | "contacts" | "plants" | "machine" | "group" | "lastResult";
+type Filters = Record<"q" | "state" | "citation" | "rank" | "industry" | "contacts" | "plants" | "machine" | "group" | "result" | "tier", string>;
+const EMPTY: Filters = { q: "", state: "", citation: "", rank: "", industry: "", contacts: "", plants: "", machine: "", group: "", result: "", tier: "" };
+type SortKey = "rank" | "name" | "industry" | "contacts" | "plants" | "machine" | "group" | "lastResult" | "score";
 
 function matches(r: AccountRow, f: Filters) {
   return (
@@ -27,6 +27,7 @@ function matches(r: AccountRow, f: Filters) {
     (!f.plants || (f.plants === "3-4" ? r.plants <= 4 : f.plants === "5-9" ? r.plants >= 5 && r.plants <= 9 : r.plants >= 10)) &&
     (!f.machine || r.machine >= Number(f.machine)) &&
     (!f.group || r.group === f.group) &&
+    (!f.tier || r.tier === f.tier) &&
     (!f.result || (r.lastResult ?? "None") === f.result)
   );
 }
@@ -72,6 +73,7 @@ export function AccountsTable({ rows }: { rows: AccountRow[] }) {
         {choice("state", "State with a plant", [["", "All states"], ...states.map((s): [string, string] => [s, s])])}
         {choice("industry", "Industry", [["", "All industries"], ...industries.map((i): [string, string] => [i, i])])}
         {choice("rank", "Rank", [["", "All ranks"], ["25", "Top 25"], ["50", "Top 50"], ["100", "Top 100"]])}
+        {choice("tier", "Tier", [["", "All tiers"], ["A", "Tier A"], ["B", "Tier B"], ["C", "Tier C"]])}
         {choice("contacts", "Contacts", [["", "With or without contacts"], ["yes", "Has contacts"], ["no", "No contacts"]])}
         {choice("plants", "Number of plants", [["", "Any number of plants"], ["3-4", "3 to 4 plants"], ["5-9", "5 to 9 plants"], ["10+", "10 or more plants"]])}
         {choice("machine", "Plants with machine citations", [["", "Any machine citations"], ["1", "1 or more machine citations"], ["2", "2 or more machine citations"], ["3", "3 or more machine citations"]])}
@@ -89,6 +91,7 @@ export function AccountsTable({ rows }: { rows: AccountRow[] }) {
             <TableRow>
               {head("rank", "Rank")}
               {head("name", "Company")}
+              {head("score", "Score")}
               {head("industry", "Industry")}
               {head("contacts", "Contacts")}
               {head("plants", "Plants")}
@@ -105,6 +108,7 @@ export function AccountsTable({ rows }: { rows: AccountRow[] }) {
                   <Link href={`/accounts/${r.id}`} prefetch={false} className="font-medium hover:underline" onClick={(e) => e.stopPropagation()}>{r.name}</Link>
                   {r.startWith ? <div className="text-muted-foreground">Start with {r.startWith}</div> : null}
                 </TableCell>
+                <TableCell className="whitespace-nowrap tabular-nums"><Badge variant="outline">{r.tier}</Badge> {r.score}</TableCell>
                 <TableCell>{r.industry}</TableCell>
                 <TableCell>{r.contacts ? <Badge className="whitespace-nowrap">{r.contacts} people</Badge> : <span className="text-muted-foreground">None yet</span>}</TableCell>
                 <TableCell className="tabular-nums">{r.plants}</TableCell>
@@ -114,7 +118,7 @@ export function AccountsTable({ rows }: { rows: AccountRow[] }) {
               </TableRow>
             ))}
             {!shown.length ? (
-              <TableRow><TableCell colSpan={8}>No company matches these filters. Select Clear filters.</TableCell></TableRow>
+              <TableRow><TableCell colSpan={9}>No company matches these filters. Select Clear filters.</TableCell></TableRow>
             ) : null}
           </TableBody>
         </Table>

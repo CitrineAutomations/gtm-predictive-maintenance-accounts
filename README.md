@@ -44,7 +44,7 @@ We checked each company's start plant for a closure, sale or serious incident, t
 | Plants per parent, states | Gate |
 | OSHA citations | Gate, ordering and the outreach angle being tested |
 | Plant closure, sale or serious incident | Checked before outreach. A company can be dropped, held or moved to another plant |
-| EPA equipment violations | Background on the battle card only |
+| EPA equipment violations | Background on the battle card, and up to 25 points in the account score |
 | EPA "any non-compliance" count | Dropped. See below |
 | Revenue alone | Ignored. The list that used it failed |
 | Hiring and company news | Tried on small samples. Not part of the selection |
@@ -59,7 +59,7 @@ An SDR logs one result for each account: no reply, reply or meeting booked. With
 
 [`web/`](web/) is a local app built on parts of [NextCRM](https://github.com/pdovhomilja/nextcrm-app) (MIT). It has:
 
-- the accounts, with filters
+- the accounts, with filters and a score and tier for each ([how the score works](docs/approach.md))
 - a battle card for each account: start plant, who to contact, the inspection record, EPA background, the email and what not to say
 - a company tree from parent to plant
 - result logging and a view of the two test groups
@@ -121,6 +121,7 @@ node pipeline/02c_osha.mjs
 node pipeline/03_segments.mjs
 node pipeline/03b_select.mjs
 node pipeline/02g_epa_detail.mjs   # after downloading EPA's bulk zips, listed in the script
+node pipeline/03c_score.mjs
 ```
 
 These steps use public data and spend no credits. They have not been rerun from a clean clone.
