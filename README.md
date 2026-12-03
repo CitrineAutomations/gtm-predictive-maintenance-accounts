@@ -99,6 +99,17 @@ It is not deployed. Setup is in [web/README.md](web/README.md). A hosted databas
 - A plant with no finding in the closure, sale and incident check is not proven safe to contact.
 - Nothing here has been tested against sales results.
 
+## Contact enrichment
+
+The plan for finding contacts is in [docs/contact_enrichment.md](docs/contact_enrichment.md). It is a draft and has not run on the 250 accounts.
+
+1. Search for company facts with Keenable. Exa is a fallback when Keenable leaves a gap.
+2. Search for recent news the same way.
+3. Use both to choose the plant, domain and job titles to search.
+4. Search for contacts with Deepline.
+
+Contacts and research go in the CRM database first, to be mirrored into Supabase later. The Flow section below describes the Supabase side. Contact data is never committed.
+
 ## Layout
 
 | Folder | Purpose |
